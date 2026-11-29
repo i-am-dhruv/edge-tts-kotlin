@@ -1,0 +1,9 @@
+jdk:
+  - openjdk21
+
+before_install:
+  - curl -fsSL https://services.gradle.org/distributions/gradle-9.3.1-bin.zip -o /tmp/gradle-9.3.1.zip
+  - unzip -q /tmp/gradle-9.3.1.zip -d /tmp
+
+install:
+  - /tmp/gradle-9.3.1/bin/gradle :edgetts:publishToMavenLocal -x test -Pgroup="$GROUP" -Partifact="$ARTIFACT" -Pversion="$VERSION"
